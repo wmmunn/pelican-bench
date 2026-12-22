@@ -6,7 +6,21 @@ h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}.sub{color:
 table{border-collapse:collapse;font-size:13px}td,th{padding:3px 8px;border-bottom:1px solid #2d313a;text-align:left}
 .ok{color:#5fd38d}.bad{color:#ff6b6b}.warn{background:#3a2f12;border-color:#7a5d12}pre{white-space:pre-wrap;font-size:12px;
 background:#111318;padding:10px;border-radius:6px;max-height:480px;overflow:auto}a{color:#8ab4f8} td{vertical-align:top;width:45%} td img{max-width:420px}</style></head><body>
-<h1>Pelican riding a bicycle: results</h1><div class="sub">14 card(s), 7 model(s).
+<h1>Pelican riding a bicycle: results</h1>
+<p>Each local model is asked to write a Python script that builds a 3D scene in Blender: a pelican riding a bicycle,
+as a still image and a looping animation.</p>
+<p><b>What this tests.</b> The prompt deliberately doesn't say what the scene should look like. Style, colours,
+setting, lighting and camera are each model's own choice, because the point is to see each model's taste and
+judgement alongside its technical skill. A prompt that dictated the look would test instruction-following instead,
+and every model's result would look much the same.</p>
+<p><b>What the checks do and don't do.</b> The checks catch only things that are wrong in any style: the pelican's
+feet leave the pedals, the wheels turn without matching how far the bike travels, the crank and wheels fall out of
+step, the loop jumps at its seam, parts flip or stretch. They don't score how good it looks. That judgement is yours,
+from the stills and movies on each card.</p>
+<p><b>Two arms per model.</b> <i>One-shot:</i> a short prompt, one reply, no tools and no feedback. <i>Loop:</i> the
+same task as an agentic loop, where the model runs Blender, sees the check results and its own renders, and keeps
+working until it passes. Comparing the two shows what agentic work adds for each model.</p>
+<div class="sub"><b>Details:</b> 14 card(s), 7 model(s).
 <b>Arm A, one-shot:</b> the classic short prompt ("a pelican riding a bicycle in Blender, make it look as good as you
 can"), one chat request, no tools, no feedback, the model's own reasoning default; it is judged on whether the script
 ran and how it looks, with the checks shown for information. <b>Arm B, loop:</b> the full brief (GOALS.md) as an

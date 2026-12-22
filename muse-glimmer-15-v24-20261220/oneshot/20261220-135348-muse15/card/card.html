@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Muse-Glimmer 1.5 30B IQ8R, kit v2.4 - arm A</title>
+<style>body{font-family:system-ui,Segoe UI,sans-serif;background:#16181d;color:#e6e6e6;margin:24px;max-width:1200px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}.sub{color:#9aa0a6;font-size:13px}
+.big{font-size:28px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.box{background:#20232a;border:1px solid #2d313a;border-radius:8px;padding:12px}img,video{max-width:100%;border-radius:6px}
+table{border-collapse:collapse;font-size:13px}td,th{padding:3px 8px;border-bottom:1px solid #2d313a;text-align:left}
+.ok{color:#5fd38d}.bad{color:#ff6b6b}.warn{background:#3a2f12;border-color:#7a5d12}pre{white-space:pre-wrap;font-size:12px;
+background:#111318;padding:10px;border-radius:6px;max-height:480px;overflow:auto}a{color:#8ab4f8}</style></head><body>
+<h1>Muse-Glimmer 1.5 30B IQ8R, kit v2.4 &middot; arm A: one-shot (short prompt, no tools, no feedback)</h1>
+<div class="sub">Pelican riding a bicycle (3D, Blender) &middot; 2026-12-20</div>
+<p class="big">ran 2/3 attempts; checks (information only) best 23/28</p>
+<div class="grid"><div class='box'><div class='sub'>Engine</div>Radiance 2.11.0</div><div class='box'><div class='sub'>Hardware</div>2x R9700, 9950X3D, 96 GiB</div><div class='box'><div class='sub'>Kit</div>b53d0a5</div><div class='box'><div class='sub'>Time</div>37.9 min for all attempts</div><div class='box'><div class='sub'>Output tokens</div>159,116 over all attempts (49,510 in the rendered attempt)</div><div class='box'><div class='sub'>Input tokens</div>688 a request</div><div class='box'><div class='sub'>Script</div>31,149 bytes, 682 lines</div><div class='box'><div class='sub'>Settings</div>max_tokens 98304, reasoning_effort model default</div></div>
+<h2>Outside edits</h2><div class='box'><b>No outside edits:</b> everything shown is the model's own output.</div>
+
+<h2>Result</h2><div class="sub">Movie (the 48-frame loop, played three times)</div><video src="pelican.mp4" controls loop muted autoplay playsinline></video><div class="sub">Final still</div><img src="still.png" alt="still"><h2>Motion sheet</h2><img src="sheet.png" alt="contact sheet">
+<h2>Attempts</h2><table><tr><th>#</th><th>script ran</th><th>outcome</th><th>checks</th><th>seconds</th><th>output tokens</th><th>input tokens</th></tr><tr><td>1</td><td class='ok'>yes</td><td>scored</td><td>23</td><td>710.2</td><td>49,510</td><td>688</td></tr><tr><td>2</td><td class='ok'>yes</td><td>scored</td><td>21</td><td>718.1</td><td>48,769</td><td>688</td></tr><tr><td>3</td><td class='bad'>no</td><td>scored</td><td>1</td><td>846.9</td><td>60,837</td><td>688</td></tr></table>
+<h2>Checks</h2><table><tr><td>G0</td><td class='ok'>PASS</td><td>script runs without an error</td><td>ran in 0.12 s</td></tr><tr><td>H1</td><td class='ok'>PASS</td><td>imports only bpy/bmesh/mathutils/math/... and no open/exec/eval</td><td></td></tr><tr><td>S1</td><td class='ok'>PASS</td><td>all ten Pelican_* parts exist</td><td></td></tr><tr><td>S2</td><td class='ok'>PASS</td><td>all eight Bike_* parts exist</td><td></td></tr><tr><td>S3</td><td class='ok'>PASS</td><td>a camera object named &quot;Camera&quot; is the scene camera</td><td></td></tr><tr><td>S4</td><td class='ok'>PASS</td><td>every required part is a mesh with real geometry</td><td></td></tr><tr><td>S5</td><td class='ok'>PASS</td><td>frame range 1-48 at 24 fps</td><td>got 1-48 at 24 fps</td></tr><tr><td>S6</td><td class='ok'>PASS</td><td>real-world scale (wheels 0.45-0.85 m, head top 1.0-2.4 m up)</td><td>wheel diameters 0.68, 0.68 m, head top 1.67 m</td></tr><tr><td>P1</td><td class='bad'>FAIL</td><td>body sits on the seat</td><td>frame 17: gap 0.051 m</td></tr><tr><td>P2L</td><td class='ok'>PASS</td><td>left foot on its pedal</td><td>every frame 1-49</td></tr><tr><td>P2R</td><td class='ok'>PASS</td><td>right foot on its pedal</td><td>every frame 1-49</td></tr><tr><td>P4</td><td class='ok'>PASS</td><td>both legs join the body and their foot</td><td>every frame 1-49</td></tr><tr><td>P5</td><td class='bad'>FAIL</td><td>both wings reach the handlebar</td><td>frame 1: largest gap 0.272 m</td></tr><tr><td>P6</td><td class='ok'>PASS</td><td>beak points forward (+X) with the pouch under it</td><td>every frame 1-49</td></tr><tr><td>P7</td><td class='ok'>PASS</td><td>head above the body</td><td>every frame 1-49</td></tr><tr><td>P8</td><td class='ok'>PASS</td><td>both wheels touch the ground</td><td>every frame 1-49</td></tr><tr><td>P9</td><td class='ok'>PASS</td><td>nothing goes below the ground</td><td>every frame 1-49</td></tr><tr><td>M1</td><td class='ok'>PASS</td><td>the bicycle travels forward along +X (at least 1 m per loop)</td><td>travel 12.82 m</td></tr><tr><td>M2</td><td class='ok'>PASS</td><td>wheels roll with the travel (no skidding, right direction)</td><td>Wheel_Front: turned 2160 deg, rolling needs 2160; Wheel_Rear: turned 2160 deg, rolling needs 2160</td></tr><tr><td>M3</td><td class='bad'>FAIL</td><td>the crank turns once, forward, per loop</td><td>turned 720 deg</td></tr><tr><td>M4</td><td class='ok'>PASS</td><td>crank and rear wheel turn in step (gear ratio 1-4)</td><td>ratio 3.00</td></tr><tr><td>M5</td><td class='ok'>PASS</td><td>pedals opposite each other on a steady crank circle</td><td>smallest angle 180 deg, crank radius 0.160-0.160 m</td></tr><tr><td>M7</td><td class='ok'>PASS</td><td>frame 49 matches frame 1 (seamless loop, whole wheel turns)</td><td></td></tr><tr><td>M8</td><td class='ok'>PASS</td><td>no pelican part jumps or flips between frames</td><td>largest move 8.1 cm in one frame (Pelican_Leg_R, frame 12)</td></tr><tr><td>M9</td><td class='bad'>FAIL</td><td>pelican parts keep their size (bend, never stretch)</td><td>largest change 54.8% of surface area vs frame 1 (Pelican_Leg_L, frame 36)</td></tr><tr><td>C1</td><td class='bad'>FAIL</td><td>the rider and bicycle stay in shot all loop</td><td>out of shot: Bike_Wheel_Front@1, Bike_Wheel_Front@13, Bike_Wheel_Front@25, Bike_Wheel_Front@37, Bike_Wheel_Front@49</td></tr><tr><td>C2</td><td class='ok'>PASS</td><td>the camera sees the key parts and the pelican is a fair size in frame</td><td>pelican fills 15.2% of the frame</td></tr><tr><td>C3</td><td class='ok'>PASS</td><td>nothing blocks the camera&#x27;s view of the rider at any frame</td><td>every frame 1-49</td></tr></table>
+<h2>Tools the model had</h2><div class="box">none: one chat request, no tools, no feedback</div>
+<h2>The exact prompt</h2><details><summary>Show the prompt (1,874 characters)</summary>
+<pre># A pelican riding a bicycle, in 3D
+
+Write one Python script for Blender 5.2 that builds a 3D scene of a pelican riding a bicycle, animated so that it
+pedals along. Make it look as good as you can.
+
+So that the script can be run and rendered:
+- It runs in an empty scene (no default cube, camera, light or world) and creates everything itself.
+- Only these modules may be imported: `bpy`, `bmesh`, `mathutils`, `math`, `random`, `itertools`, `collections`,
+  `functools`, `dataclasses`, `typing`, `colorsys`. No `open`, `exec`, `eval`, files, downloads or add-ons.
+- Do not render inside the script. It must run in under a minute.
+- The scene camera is an object named `Camera`.
+- The animation is frames 1 to 48 at 24 fps and loops (frame 49 looks like frame 1).
+- Units are metres, Z is up, the ground is z = 0, and the bicycle travels along +X.
+- Please name the main parts like this, so the result can be measured: `Pelican_Body`, `Pelican_Head`,
+  `Pelican_Beak`, `Pelican_Pouch`, `Pelican_Wing_L`, `Pelican_Wing_R`, `Pelican_Leg_L`, `Pelican_Leg_R`,
+  `Pelican_Foot_L`, `Pelican_Foot_R`, `Bike_Frame`, `Bike_Seat`, `Bike_Handlebar`, `Bike_Wheel_Front`,
+  `Bike_Wheel_Rear`, `Bike_Crank`, `Bike_Pedal_L`, `Bike_Pedal_R` (`_L` is the rider&#x27;s left, +Y).
+
+Blender 5.2 names that changed from older versions: the sky node is `ShaderNodeTexSky`; Principled BSDF inputs are
+`Subsurface Weight`, `Specular IOR Level`, `Coat Weight`, `Transmission Weight`, `Emission Color`; render engines are
+`CYCLES` and `BLENDER_EEVEE`; actions are layered, so `action.fcurves` does not exist (for linear keys set
+`bpy.context.preferences.edit.keyframe_new_interpolation_type = &quot;LINEAR&quot;` before keying);
+`mathutils.Matrix.Rotation(angle, size, axis)` takes the angle first.
+
+Answer with the whole script in one ```python code block. A short note before it is fine. This is your only reply.
+</pre></details>
+</body></html>

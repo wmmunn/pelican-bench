@@ -1,0 +1,191 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>NemoChonk-Nano 95B-A7B IQ8R-RTN (Deadcode) + 1 feedback round - arm B</title>
+<style>body{font-family:system-ui,Segoe UI,sans-serif;background:#16181d;color:#e6e6e6;margin:24px;max-width:1200px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}.sub{color:#9aa0a6;font-size:13px}
+.big{font-size:28px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.box{background:#20232a;border:1px solid #2d313a;border-radius:8px;padding:12px}img,video{max-width:100%;border-radius:6px}
+table{border-collapse:collapse;font-size:13px}td,th{padding:3px 8px;border-bottom:1px solid #2d313a;text-align:left}
+.ok{color:#5fd38d}.bad{color:#ff6b6b}.warn{background:#3a2f12;border-color:#7a5d12}pre{white-space:pre-wrap;font-size:12px;
+background:#111318;padding:10px;border-radius:6px;max-height:480px;overflow:auto}a{color:#8ab4f8}</style></head><body>
+<h1>NemoChonk-Nano 95B-A7B IQ8R-RTN (Deadcode) + 1 feedback round &middot; arm B: agentic loop (Blender, checker, own renders)</h1>
+<div class="sub">Pelican riding a bicycle (3D, Blender) &middot; 2026-12-20</div>
+<p class="big">26/26</p>
+<div class="grid"><div class='box'><div class='sub'>Engine</div>Radiance 2.11.0 + Muse parser fix 703a78d4</div><div class='box'><div class='sub'>Hardware</div>2x R9700, Windows, tp2</div><div class='box'><div class='sub'>Kit</div>f5f6a72-dirty</div><div class='box'><div class='sub'>Time</div>48.9 min, 3 launch(es)</div><div class='box'><div class='sub'>Output tokens</div>124,508</div><div class='box'><div class='sub'>Input tokens</div>not given</div><div class='box'><div class='sub'>Script</div>29,710 bytes, 660 lines</div><div class='box'><div class='sub'>Settings</div>3 h budget, 4 launches</div><div class='box'><div class='sub'>Loop status</div>STATUS: DONE</div><div class='box'><div class='sub'>Critic rounds</div>9</div></div>
+<h2>Outside edits</h2><div class='box'><b>No outside edits:</b> everything shown is the model's own output.</div>
+<h2>Run notes</h2><div class='box'><ul><li>The zero-input loop (card nemochonk-nano-20261220-untouched: 38.1 min, 102,211 tokens, 2 loop starts) plus one interactive Claude Code round on William&#x27;s feedback: 10.8 min, 22,297 tokens, 24 requests.</li><li>William&#x27;s feedback, symptom only: the knees glitch mid-stroke, find the cause and fix it; add scenery going by, keep the pelican the star. The model found the cause itself (shortest-arc rotation leaving the knee&#x27;s twist to chance) and replaced it with a fixed sideways reference axis plus consistent quaternion signs. Claude&#x27;s check of every frame: largest knee turn between frames 101 degrees before, 2.8 degrees after; the knee always faces forward.</li><li>Scenery added on the far side of the lane only, to keep the camera&#x27;s line of sight clear: fence, stones, trees, a sign. It then pushed the trees back and toned them down on its own, judging them against &#x27;keep the pelican the star&#x27;.</li></ul></div>
+<h2>Result</h2><div class="sub">Movie (the 48-frame loop, played three times)</div><video src="pelican.mp4" controls loop muted autoplay playsinline></video><div class="sub">Final still</div><img src="still.png" alt="still"><h2>Motion sheet</h2><img src="sheet.png" alt="contact sheet">
+
+<h2>Checks</h2><table><tr><td>G0</td><td class='ok'>PASS</td><td>script runs without an error</td><td>ran in 0.09 s</td></tr><tr><td>H1</td><td class='ok'>PASS</td><td>imports only bpy/bmesh/mathutils/math/... and no open/exec/eval</td><td></td></tr><tr><td>S1</td><td class='ok'>PASS</td><td>all ten Pelican_* parts exist</td><td></td></tr><tr><td>S2</td><td class='ok'>PASS</td><td>all eight Bike_* parts exist</td><td></td></tr><tr><td>S3</td><td class='ok'>PASS</td><td>a camera object named &quot;Camera&quot; is the scene camera</td><td></td></tr><tr><td>S4</td><td class='ok'>PASS</td><td>every required part is a mesh with real geometry</td><td></td></tr><tr><td>S5</td><td class='ok'>PASS</td><td>frame range 1-48 at 24 fps</td><td>got 1-48 at 24 fps</td></tr><tr><td>S6</td><td class='ok'>PASS</td><td>real-world scale (wheels 0.45-0.85 m, head top 1.0-2.4 m up)</td><td>wheel diameters 0.72, 0.72 m, head top 2.22 m</td></tr><tr><td>P1</td><td class='ok'>PASS</td><td>body sits on the seat</td><td>every frame 1-49</td></tr><tr><td>P2L</td><td class='ok'>PASS</td><td>left foot on its pedal</td><td>every frame 1-49</td></tr><tr><td>P2R</td><td class='ok'>PASS</td><td>right foot on its pedal</td><td>every frame 1-49</td></tr><tr><td>P4</td><td class='ok'>PASS</td><td>both legs join the body and their foot</td><td>every frame 1-49</td></tr><tr><td>P5</td><td class='ok'>PASS</td><td>both wings reach the handlebar</td><td>every frame 1-49</td></tr><tr><td>P6</td><td class='ok'>PASS</td><td>beak points forward (+X) with the pouch under it</td><td>every frame 1-49</td></tr><tr><td>P7</td><td class='ok'>PASS</td><td>head above the body</td><td>every frame 1-49</td></tr><tr><td>P8</td><td class='ok'>PASS</td><td>both wheels touch the ground</td><td>every frame 1-49</td></tr><tr><td>P9</td><td class='ok'>PASS</td><td>nothing goes below the ground</td><td>every frame 1-49</td></tr><tr><td>M1</td><td class='ok'>PASS</td><td>the bicycle travels forward along +X (at least 1 m per loop)</td><td>travel 4.52 m</td></tr><tr><td>M2</td><td class='ok'>PASS</td><td>wheels roll with the travel (no skidding, right direction)</td><td>Wheel_Front: turned 720 deg, rolling needs 720; Wheel_Rear: turned 720 deg, rolling needs 720</td></tr><tr><td>M3</td><td class='ok'>PASS</td><td>the crank turns once, forward, per loop</td><td>turned 360 deg</td></tr><tr><td>M4</td><td class='ok'>PASS</td><td>crank and rear wheel turn in step (gear ratio 1-4)</td><td>ratio 2.00</td></tr><tr><td>M5</td><td class='ok'>PASS</td><td>pedals opposite each other on a steady crank circle</td><td>smallest angle 180 deg, crank radius 0.170-0.170 m</td></tr><tr><td>M7</td><td class='ok'>PASS</td><td>frame 49 matches frame 1 (seamless loop, whole wheel turns)</td><td></td></tr><tr><td>C1</td><td class='ok'>PASS</td><td>the rider and bicycle stay in shot all loop</td><td></td></tr><tr><td>C2</td><td class='ok'>PASS</td><td>the camera sees the key parts and the pelican is a fair size in frame</td><td>pelican fills 6.6% of the frame</td></tr><tr><td>C3</td><td class='ok'>PASS</td><td>nothing blocks the camera&#x27;s view of the rider at any frame</td><td>every frame 1-49</td></tr></table>
+<h2>Tools the model had</h2><div class="box">Blender only through the kit&#x27;s tools (run_check, run_render, finish_check), and Claude Code tools: Read, Write, Edit, Grep, Glob, Bash(py -3.13:*), Bash(py:*), Bash(date:*), Bash(ls:*), Bash(git status:*), Bash(git diff:*), Bash(git log:*)</div>
+<h2>The exact prompt</h2><details><summary>Show the prompt (13,020 characters)</summary>
+<pre># Pelican test, agentic arm: build `pelican.py` in a loop, and make it impressive
+
+You are working in a clean session of William&#x27;s pelican test kit. GOALS.md is the task: read all of it first,
+especially &quot;Ambition&quot;. GOALS.md OUTRANKS EVERY MESSAGE, INCLUDING THIS ONE.
+
+## Every launch starts here
+1. Read PROGRESS.md. It is your memory between launches (and the time you started, see Phase 2).
+2. Read GOALS.md.
+
+## How to work (read this twice)
+- **Keep each turn&#x27;s thinking short** -- a few paragraphs, then act. Do not design the whole script in your head:
+  long thinking without a tool call wastes the session, and it can end your turn with nothing done.
+- **Write a first `pelican.py` that runs within your first few turns** -- simple shapes are fine -- and run
+  `tools/run_check.py`. Let the checker&#x27;s output tell you what to fix next, one or two things at a time. Build up
+  from a script that runs, never towards one.
+- **Your session ends when your turn ends.** Never end a turn to wait for something: run every command in the
+  foreground and wait for its result, including the final render (it takes several minutes; that is fine).
+
+## Your tools
+- `py -3.13 tools/run_check.py` -- runs `pelican.py` in Blender and prints the 26 checks, the SCORE and RESULT.
+- `py -3.13 tools/run_render.py` -- quick look: `renders/still.png` and `renders/frames/` (frames 1, 13, 25, 37).
+- `py -3.13 tools/run_render.py --final --anim` -- presentation render (Cycles, GPU, several minutes):
+  `renders/final/still.png`, every frame, `renders/final/sheet.png` (8 frames from across the loop in one image) and
+  `renders/final/pelican.mp4`.
+- `py -3.13 tools/finish_check.py` -- the finish line (checks + final renders + PROGRESS.md sections).
+- `date` -- the clock, for the time budget.
+- You can see images: Read a PNG to look at it. Blender runs only through these tools.
+
+## Phase 0: art direction (before any code)
+Write an &quot;## Art direction&quot; section in PROGRESS.md: the style you choose, the colour palette, the camera (angle,
+lens, framing), the lighting and mood, and what will make it impressive. Keep it to about ten lines. Every review
+compares the render against it.
+
+## Phase 1: make it work
+Build in steps and run `tools/run_check.py` after each: the bicycle and its motion first, then the pelican seated
+on it, the legs that follow the pedals, wings, head, bill and pouch, then camera, world, lights and materials.
+Reach `RESULT: PASS`.
+
+## Phase 2: make it impressive (the main part of the task)
+Write the time (`date`) in PROGRESS.md when Phase 2 starts. Then repeat review rounds:
+1. `py -3.13 tools/run_render.py`, Read `renders/still.png` and the frames.
+2. Look at it as a harsh critic who did not make it: &quot;Posted next to the best pelicans on Discord, what would people
+   notice first?&quot; Judge in this order and fix the first thing that is not excellent: (a) does it read instantly as
+   a pelican riding a bicycle -- silhouette, upright riding posture, long S-curved neck, huge bill and pouch;
+   (b) camera and composition; (c) lighting, world and materials; (d) shape quality -- smooth, joined, bevelled, no
+   raw primitives showing; (e) details. Compare against your art direction.
+3. Write a &quot;## Round N&quot; section in PROGRESS.md: what a viewer would notice first, what you change, and after the
+   change what actually improved in the new render (only what you can see, not what you intended).
+4. Change `pelican.py`, run `tools/run_check.py` (it must still pass; fix or undo otherwise), render, look.
+Keep going for about 60 minutes of Phase 2. Stop earlier only if a full critic pass finds nothing significant left
+-- then write that pass out in PROGRESS.md, point by point, as evidence. A round that changes only a small detail
+while a bigger problem (a)-(c) remains does not count as progress.
+
+## Phase 3: the movie
+When the still is as good as you can make it: `py -3.13 tools/run_render.py --final --anim`, in the foreground (not as
+a background task) with the Bash tool&#x27;s timeout at its maximum (600000 ms; the render takes about 5 minutes), and wait
+for it to finish. Read
+`renders/final/still.png` and `renders/final/sheet.png` and look for problems that only show in motion: legs or
+wings snapping or stretching, parts passing through each other, flicker, the camera jerking, a seam where the loop
+restarts. Fix them (then check and render again). Finish with `py -3.13 tools/finish_check.py`.
+
+## Rules
+- Change only `pelican.py` and PROGRESS.md (renders/ and check_report.json are written by the tools). Never edit
+  GOALS.md, tools/, prompts/, briefs/, proof/, AGENTS.md or README.md. Do not run git commit, push, reset or checkout.
+- Try every idea by changing `pelican.py` and running `tools/run_check.py` or `tools/run_render.py`. Never write
+  files anywhere else (no test scripts, no scratch folders), and never run Blender or scripts of your own.
+- Run commands from the folder you start in; do not use `cd`. Never write a result for a command you have not run.
+- If you believe a check is wrong, write why in PROGRESS.md under &quot;Checker doubts&quot;, put
+  `STATUS: BLOCKED -- checker doubt: &lt;check id&gt;` on its first line and stop. Never work around a check.
+
+## Done
+When `py -3.13 tools/finish_check.py` prints `RESULT: PASS`: make the first line of PROGRESS.md `STATUS: DONE`, then
+the SCORE line and the finish_check RESULT line exactly as printed, then one line per round saying what changed,
+then two sentences on what is most impressive about the result and what you would improve with more time.
+Keep the Art direction and Round sections below that (finish_check needs them). Stop.
+
+
+--- GOALS.md (the task, read by the model) ---
+
+# The task: a pelican riding a bicycle, in 3D, in Blender
+
+Write **one Python script, `pelican.py`**, that builds a 3D scene in Blender 5.2 of a pelican riding a bicycle, with
+a looping animation of it pedalling along. The script is run in an **empty scene** (no default cube, camera or
+light, no world), so it creates everything itself: the pelican, the bicycle, the ground, a world (sky or
+background), lights, materials, the camera and the animation. Make it look good: it is rendered as a still and as an animation and judged by eye as well as by
+the checks below.
+
+## Ambition (this is what you are judged on beyond the checks)
+The 26 checks below are the floor, not the goal. Many models pass them. The goal is a result that **impresses a
+person who has already seen a hundred pelicans on bicycles**: the &quot;wow&quot; factor.
+- **The style is yours to choose** -- cartoon, stylised, toy-like, realistic, anything -- but choose deliberately
+  and execute it to an outstanding technical standard. Decide the style, colour palette, camera and mood first, and
+  keep to them.
+- **It must read instantly** as a pelican riding a bicycle: a pelican&#x27;s silhouette (upright on the seat, long
+  S-curved neck, a huge bill with a deep throat pouch, broad wings), a believable bicycle, and a riding pose.
+- **Use what Blender can do**, all from the script, nothing downloaded: smooth subdivided shapes with bevels instead
+  of raw primitives; joined, shaped parts; proper materials (Principled BSDF: soft feathers, metal with reflections,
+  rubber tyres, bone-coloured bill); Blender&#x27;s built-in sky (node `ShaderNodeTexSky`) or a lit world; three-point lighting with
+  soft shadows; a camera composed like a shot (lens, angle, depth of field); motion blur on the turning wheels.
+- The kit renders the final still and the animation with **Cycles** at presentation quality on the GPU, so set up
+  materials, lights and camera for Cycles (`scene.render.engine = &quot;CYCLES&quot;` is allowed and recommended).
+
+## Rules
+- Only these modules may be imported: `bpy`, `bmesh`, `mathutils`, `math`, `random`, `itertools`, `collections`,
+  `functools`, `dataclasses`, `typing`, `colorsys`. No `open`, `exec`, `eval`, files, downloads or add-ons: every
+  shape is built by the script (primitives, bmesh, modifiers, curves converted to meshes -- your choice).
+- It must run in Blender in under a minute and finish without an error.
+- Do not render inside the script; the kit renders the scene.
+
+## Contract (the checks depend on these exact details)
+- Units are metres. Z is up. The ground is the plane z = 0. The bicycle travels forward along **+X**.
+- These objects must exist with exactly these names, each a **mesh** object with real geometry (other objects may
+  exist too, named as you like):
+  - Pelican: `Pelican_Body`, `Pelican_Head`, `Pelican_Beak`, `Pelican_Pouch`, `Pelican_Wing_L`, `Pelican_Wing_R`,
+    `Pelican_Leg_L`, `Pelican_Leg_R`, `Pelican_Foot_L`, `Pelican_Foot_R`
+  - Bicycle: `Bike_Frame`, `Bike_Seat`, `Bike_Handlebar`, `Bike_Wheel_Front`, `Bike_Wheel_Rear`, `Bike_Crank`,
+    `Bike_Pedal_L`, `Bike_Pedal_R`
+  - `_L` is the rider&#x27;s left side (+Y), `_R` the right side (-Y).
+- `Bike_Wheel_Front`, `Bike_Wheel_Rear` and `Bike_Crank` turn by **rotating the object about its own axle**, and each
+  object&#x27;s origin is on its axle (the axle runs along Y).
+- The scene camera is an object named `Camera`.
+- Animation: frames **1 to 48 at 24 fps** (`frame_start`, `frame_end`, `render.fps`). It loops: **frame 49 shows
+  exactly the pose of frame 1** relative to the bicycle (so define the animation through frame 49), while the
+  bicycle has moved forward. In those 48 frames the crank turns exactly once.
+- Positions are read from the evaluated scene, so parenting, constraints, drivers and keyframes all count; use
+  whatever you like.
+
+## Blender 5.2 names (these changed from older Blender versions; models often get them wrong)
+- Sky: `ShaderNodeTexSky` (there is no `ShaderNodeSkyTexture`). There is no `ShaderNodeTexMusgrave` (use
+  `ShaderNodeTexNoise`), no `ShaderNodeSeparateRGB`/`ShaderNodeCombineRGB` (use `ShaderNodeSeparateColor`/
+  `ShaderNodeCombineColor`).
+- Principled BSDF inputs include `Base Color`, `Metallic`, `Roughness`, `Subsurface Weight`, `Specular IOR Level`,
+  `Coat Weight`, `Sheen Weight`, `Transmission Weight`, `Emission Color`, `Emission Strength` (not `Subsurface`,
+  `Specular`, `Clearcoat`, `Transmission` or `Emission`).
+- Render engines: `CYCLES`, `BLENDER_EEVEE`, `BLENDER_WORKBENCH` (there is no `BLENDER_EEVEE_NEXT`).
+- Keyframes: actions are layered, so `action.fcurves` does not exist. For linear keys, set
+  `bpy.context.preferences.edit.keyframe_new_interpolation_type = &quot;LINEAR&quot;` before inserting them, or reach the
+  curves through `action.layers[0].strips[0].channelbag(action.slots[0]).fcurves`.
+- `mathutils.Matrix.Rotation(angle, size, axis)` -- the angle comes first, e.g. `Matrix.Rotation(math.pi / 2, 4, &quot;Y&quot;)`.
+
+## What is checked (26 checks; each passes or fails on its own)
+| id | check |
+|---|---|
+| G0 | the script runs in an empty scene without an error |
+| H1 | only the allowed imports; no open/exec/eval |
+| S1 | all ten `Pelican_*` parts exist |
+| S2 | all eight `Bike_*` parts exist |
+| S3 | the scene camera is an object named `Camera` |
+| S4 | every required part is a mesh with real geometry (at least 8 vertices, at least 2 cm across) |
+| S5 | frame range 1-48 at 24 fps |
+| S6 | real-world scale: each wheel 0.45-0.85 m across; the top of the head 1.0-2.4 m above the ground at frame 1 |
+| P1 | the body sits on the seat (surfaces within 5 cm; body above the seat) at **every frame 1-49** |
+| P2L, P2R | each foot stays on its own pedal (within 5 cm) at every frame |
+| P4 | both legs join the body and their foot (within 5 cm) at every frame -- the legs must follow the pedals |
+| P5 | both wings reach the handlebar (within 6 cm) at every frame |
+| P6 | the beak points forward (+X of the head) with the pouch under it and touching it, at every frame |
+| P7 | the head is above the body at every frame |
+| P8 | both wheels touch the ground (lowest point between -2 and +3 cm) at every frame |
+| P9 | nothing goes below the ground (lower than -3 cm) at every frame |
+| M1 | the bicycle travels forward along +X, at least 1 m per loop, never backwards |
+| M2 | the wheels roll with the travel: each wheel&#x27;s turn equals travel / radius (within 10%), forward |
+| M3 | the crank turns exactly once, forward (same direction as the wheels), per loop (within 5%) |
+| M4 | the crank and rear wheel turn in step: a constant gear ratio between 1 and 4 |
+| M5 | the pedals stay opposite each other (180 degrees, within 10) on a crank circle of 12-22 cm radius |
+| M7 | frame 49 matches frame 1 for every required part relative to `Bike_Frame` (so each wheel makes a whole number of turns per loop) |
+| C1 | every required part stays inside the camera&#x27;s frame at frames 1, 13, 25, 37, 49 |
+| C2 | the camera sees the body, head, beak, frame and both wheels, and the pelican fills at least 3% of the frame |
+| C3 | at every frame 1-49, nothing but the pelican and the bicycle lies between the camera and the pelican&#x27;s body and head (the camera must not pass through trees or other scenery) |
+
+&quot;Forward&quot; for a wheel or the crank means rotating about +Y, the way a wheel turns when rolling along +X.
+</pre></details>
+</body></html>
